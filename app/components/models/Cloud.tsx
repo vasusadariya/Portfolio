@@ -4,6 +4,9 @@ import * as THREE from "three";
 const CloudContainer = () => {
   return (
     <Clouds material={THREE.MeshBasicMaterial}
+      // Self-hosted sprite; drei's default is fetched from rawcdn.githack.com,
+      // which was the slowest request on the site.
+      texture="/cloud.png"
       position={[0, -5, 0]}
       frustumCulled={false}>
       <Cloud seed={1}
