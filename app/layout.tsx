@@ -13,13 +13,22 @@ const vercettiFont = localFont({
   variable: "--font-vercetti",
 });
 
+const SITE_URL = "https://www.vasusadariya.dev";
+const TITLE = "Vasu Sadariya — AI & Backend Engineer";
+const DESCRIPTION = "AI & backend engineer building LLM pipelines, agent tooling and scalable APIs. Final-year ECE at NIT Surat (2027), open to SDE, backend and AI engineer roles.";
+
 export const metadata: Metadata = {
-  title: "Vasu Sadariya — Fullstack Developer & Web3 Enthusiast",
-  description: "Fullstack developer, Web3 builder, and open-source contributor. ECE undergrad at NIT Surat. Building at the intersection of logic and art.",
-  keywords: "Vasu Sadariya, Fullstack Developer, Web3, React Developer, Three.js, Creative Developer, Web Development, Node.js, Next.js, JavaScript, TypeScript, Solidity, Blockchain, DevOps, NIT Surat, Portfolio",
-  authors: [{ name: "Vasu Sadariya", url: "https://www.vasusadariya.dev/" }],
+  // Without this, Next.js points share images at the *.vercel.app deployment URL.
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ["Vasu Sadariya", "AI Engineer", "Backend Engineer", "Software Engineer", "Full Stack Developer", "LLM", "Agent Skills", "Next.js", "NestJS", "Node.js", "TypeScript", "PostgreSQL", "NIT Surat", "SVNIT", "Portfolio"],
+  authors: [{ name: "Vasu Sadariya", url: SITE_URL }],
   creator: "Vasu Sadariya",
   publisher: "Vasu Sadariya",
+  alternates: {
+    canonical: "/",
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -36,28 +45,45 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Vasu Sadariya — Fullstack Developer & Web3 Enthusiast",
-    description: "Fullstack developer, Web3 builder, and open-source contributor. Building at the intersection of logic and art.",
-    url: "https://www.vasusadariya.dev/",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
     siteName: "Vasu Sadariya — Portfolio",
     locale: "en_US",
-    type: "website",
+    type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vasu Sadariya — Fullstack Developer & Web3 Enthusiast",
-    description: "Fullstack developer, Web3 builder, and open-source contributor. Building at the intersection of logic and art.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   verification: {
     google: "pFtOXirAoz2h-GGBqmhrdeQcQBpTRHQpLv7t6HHScxg",
   },
 };
 
+// Pinch-zoom is left on (no maximumScale) so people can zoom in to read.
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#111111",
+  width: "device-width",
   initialScale: 1,
-  minimumScale: 1,
-  maximumScale: 1,
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vasu Sadariya",
+  url: SITE_URL,
+  jobTitle: "AI & Backend Engineer",
+  email: "mailto:vasu10.nit.dev@gmail.com",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Sardar Vallabhbhai National Institute of Technology, Surat",
+  },
+  sameAs: [
+    "https://github.com/vasusadariya",
+    "https://www.linkedin.com/in/vasu-sadariya-701630232/",
+  ],
 };
 
 export default function RootLayout({
@@ -68,8 +94,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="overscroll-y-none">
       <body
-        className={`${soriaFont.variable} ${vercettiFont.variable} font-sans antialiased`}
+        className={`${soriaFont.variable} ${vercettiFont.variable} font-sans antialiased bg-[#111]`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
       <GoogleAnalytics gaId={'G-1DSKDK5XDF'}/>

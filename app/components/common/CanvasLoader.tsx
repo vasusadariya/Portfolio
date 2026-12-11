@@ -12,6 +12,8 @@ import ProgressLoader from "./ProgressLoader";
 import { ScrollHint } from "./ScrollHint";
 import ThemeSwitcher from "./ThemeSwitcher";
 import ContactForm from "./ContactForm";
+import QuickView from "./QuickView";
+import SceneErrorBoundary from "./SceneErrorBoundary";
 // import {Perf} from "r3f-perf"
 
 const CanvasLoader = (props: { children: React.ReactNode }) => {
@@ -68,6 +70,7 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
   return (
     <div className="h-[100dvh] wrapper relative">
       <div className="h-[100dvh] relative" ref={ref}>
+        <SceneErrorBoundary>
         <Canvas className="base-canvas"
           shadows
           style={canvasStyle}
@@ -87,11 +90,13 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
           </Suspense>
           <AdaptiveDpr pixelated/>
         </Canvas>
+        </SceneErrorBoundary>
         <ProgressLoader progress={progress} />
       </div>
       <ThemeSwitcher />
       <ScrollHint />
       <ContactForm />
+      <QuickView />
     </div>
   );
 };
