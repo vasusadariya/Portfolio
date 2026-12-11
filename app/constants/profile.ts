@@ -7,7 +7,7 @@ export const PROFILE = {
   summary: 'I build LLM pipelines, agent tooling and backend systems that hold up in production. Final-year Electronics & Communication student at NIT Surat (graduating 2027), open to SDE, backend and AI engineer roles.',
   location: 'Surat, India',
   email: 'vasu10.nit.dev@gmail.com',
-  resume: '/Vasu_Resume.pdf',
+  resume: '/Vasu_SADARIYA_RESUME.pdf',
   site: 'https://www.vasusadariya.dev',
   links: {
     github: 'https://github.com/vasusadariya',
