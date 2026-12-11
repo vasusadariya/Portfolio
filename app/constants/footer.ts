@@ -29,6 +29,6 @@ export const FOOTER_LINKS: FooterLink[] = [
     name: 'Resume',
     hoverText: 'Download',
     icon: '/icons/file.svg',
-    url: '/Vasu_SADARIYA_RESUME.pdf',
+    url: '/VASU_SADARIYA_RESUME.pdf',
   }
 ];
