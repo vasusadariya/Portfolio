@@ -155,22 +155,8 @@ const QuickView = () => {
             <p className="m-0 -rotate-[1.5deg] text-[28px] leading-tight" style={hand}>{QUIET.signature}</p>
           </header>
 
-          <section aria-labelledby="qv-hello" className="flex flex-col gap-7">
-            <h2 id="qv-hello" className="m-0 font-normal" style={label}>I · hello</h2>
-            <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
-              <div className="flex max-w-[580px] flex-[999_1_460px] flex-col gap-5">
-                {QUIET.letter.map((line) => <p key={line} className="m-0">{withLinks(line)}</p>)}
-                <p className="m-0" style={{ color: INK }}>{QUIET.closing}</p>
-              </div>
-              <div className="flex flex-[1_1_220px] flex-col gap-6 text-[25px] leading-tight md:pt-[120px]" style={hand}>
-                <p className="m-0 flex -rotate-2 items-start gap-2.5"><Arrow /><span>{QUIET.marginNotes[0]}</span></p>
-                <p className="m-0 flex rotate-[1.5deg] items-start gap-2.5"><Arrow flip /><span>{QUIET.marginNotes[1]}</span></p>
-              </div>
-            </div>
-          </section>
-
           <section aria-labelledby="qv-road" className="flex flex-col gap-8">
-            <h2 id="qv-road" className="m-0 font-normal" style={label}>II · the road</h2>
+            <h2 id="qv-road" className="m-0 font-normal" style={label}>I · the road</h2>
             <ol className="relative m-0 flex list-none flex-col gap-7 p-0 pl-9">
               <span className="absolute bottom-2.5 left-1.5 top-2.5 border-l border-dashed" style={{ borderColor: 'rgba(236,230,216,.25)' }} aria-hidden="true" />
               {QUIET.road.map((stop) => (
@@ -182,6 +168,21 @@ const QuickView = () => {
                 </li>
               ))}
             </ol>
+          </section>
+
+          <section aria-labelledby="qv-hello" className="flex flex-col gap-7">
+            <h2 id="qv-hello" className="m-0 font-normal" style={label}>II · hello</h2>
+            <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
+              <div className="flex max-w-[580px] flex-[999_1_460px] flex-col gap-5">
+                {QUIET.letter.map((line) => <p key={line} className="m-0">{withLinks(line)}</p>)}
+                <p className="m-0" style={{ color: INK }}>{QUIET.closing}</p>
+              </div>
+              {/* Margin notes are hidden on phones, where they fall awkwardly under the letter. */}
+              <div className="hidden flex-[1_1_220px] flex-col gap-6 text-[25px] leading-tight md:flex md:pt-[120px]" style={hand}>
+                <p className="m-0 flex -rotate-2 items-start gap-2.5"><Arrow /><span>{QUIET.marginNotes[0]}</span></p>
+                <p className="m-0 flex rotate-[1.5deg] items-start gap-2.5"><Arrow flip /><span>{QUIET.marginNotes[1]}</span></p>
+              </div>
+            </div>
           </section>
 
           <section aria-labelledby="qv-made" className="flex flex-col gap-7">
