@@ -6,9 +6,9 @@ import { isMobile } from "react-device-detect";
 import * as THREE from "three";
 import { FOOTER_LINKS } from "../../constants";
 import { FooterLink } from "../../types";
-import { useThemeStore } from "@stores";
+import { useIsCompact } from "../../hooks/useIsCompact";
 
-const FooterLinkItem = ({ link }: { link: FooterLink }) => {
+const FooterLinkItem = ({ link, isCompact }: { link: FooterLink, isCompact: boolean }) => {
   const textRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
   const onPointerOver = () => setHovered(true);
@@ -25,7 +25,7 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
   };
 
   const fontProps = {
-    font: "./Vercetti-Regular.woff",
+    font: "/Vercetti-Regular.woff",
     fontSize: 0.2,
     color: 'white',
     onPointerOver,
@@ -45,6 +45,7 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
       hoverDiv.style.opacity = '0';
       hoverDiv.style.left = window.innerWidth / 2 + 'px';
       hoverDiv.style.fontSize = '0.8rem';
+      hoverDiv.style.color = '#fff';
       hoverDiv.style.pointerEvents = 'none';
       document.body.appendChild(hoverDiv);
     }
@@ -61,10 +62,12 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
       gsap.to(hoverDiv, { opacity: 0 });
     }
 
-    gsap.to(textRef.current, {
-      letterSpacing: hovered ? 0.3 : 0,
-      duration: 0.3,
-    });
+    if (textRef.current) {
+      gsap.to(textRef.current, {
+        letterSpacing: hovered ? 0.3 : 0,
+        duration: 0.3,
+      });
+    }
 
     return () => {
       gsap.killTweensOf(hoverDiv);
@@ -74,8 +77,10 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
 
   useCursor(hovered);
 
-  if (isMobile) {
-    return <Svg onClick={onClick} scale={0.0015} position={[0.1, 0.25, 0]} src={link.icon} />;
+  // Narrow screens use icons: the five text labels don't fit side by side.
+  if (isCompact) {
+    return <Svg onClick={onClick} onPointerOver={onPointerOver} onPointerOut={onPointerOut}
+      scale={0.0015} position={[0.1, 0.25, 0]} src={link.icon} />;
   }
 
   return (
@@ -87,10 +92,10 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
 
 const Footer = () => {
   const groupRef = useRef<THREE.Group>(null);
-  const quoteRef = useRef<THREE.Mesh>(null);
+  const quoteRef = useRef<THREE.Group>(null);
   const hasAnimated = useRef(false);
   const data = useScroll();
-  const theme = useThemeStore((state) => state.theme);
+  const isCompact = useIsCompact();
 
   useFrame(() => {
     const d = data.range(0.8, 0.2);
@@ -112,28 +117,36 @@ const Footer = () => {
   const getLinks = () => {
     return FOOTER_LINKS.map((link, i) => {
       return (
-        <group key={i} position={[i * (isMobile ? 1.1 : 2), 0, 0]}>
-          <FooterLinkItem link={link}/>
+        <group key={i} position={[i * (isCompact ? 0.85 : 2), 0, 0]}>
+          <FooterLinkItem link={link} isCompact={isCompact}/>
         </group>
       );
     });
   };
 
   const quoteFontProps = {
-    font: "./soria-font.ttf",
-    fontSize: isMobile ? 0.28 : 0.6,
-    maxWidth: isMobile ? 5 : 20,
+    font: "/soria-font.ttf",
+    fontSize: isCompact ? 0.24 : 0.5,
+    maxWidth: isCompact ? 5.2 : 16,
     textAlign: 'center' as const,
-    color: theme.type === 'dark' ? 'white' : '#1a1a1a',
+    color: 'white',
   };
 
   return (
     <group position={[0, -44, 18]} rotation={[-Math.PI / 2, 0, 0]} ref={groupRef}>
-      <group position={[isMobile ? -2.2 : -4, 0, 0]}>
+      <group position={[isCompact ? -1.8 : -4, isCompact ? -0.45 : 0, 0]}>
         { getLinks() }
       </group>
-      <group position={[0, 0, isMobile ? -1.2 : -2]}>
-        <Text position={[0, -10, 0]} {...quoteFontProps} ref={quoteRef}>`&quot;`The best way to predict the future is to invent it.`&quot;` — Alan Kay</Text>
+      <group position={[0, 0, isCompact ? -1.2 : -2]}>
+        {/* Soria has curly quotes but no dash, so the credit uses Vercetti. */}
+        <group position={[0, -10, 0]} ref={quoteRef}>
+          <Text {...quoteFontProps}>{'“The best way to predict the future is to invent it.”'}</Text>
+          <Text font="/Vercetti-Regular.woff" color="white" fillOpacity={0.7}
+            fontSize={isCompact ? 0.14 : 0.2} letterSpacing={0.2}
+            position={[0, isCompact ? -0.42 : -0.6, 0]}>
+            — ALAN KAY
+          </Text>
+        </group>
       </group>
     </group>
   );

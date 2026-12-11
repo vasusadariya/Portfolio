@@ -3,14 +3,19 @@
 import emailjs from '@emailjs/browser';
 import gsap from 'gsap';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { usePortalStore } from '@stores';
+import { usePortalStore, useScrollStore } from '@stores';
 
 const ContactForm = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const isActive = usePortalStore((state) => !!state.activePortalId);
+  const isPortalActive = usePortalStore((state) => !!state.activePortalId);
+  // On phones the button would sit on top of the footer icons at the very end
+  // of the page, and the footer already has a mail link there.
+  const atFooterOnPhone = useScrollStore((state) => state.scrollProgress > 0.97)
+    && typeof window !== 'undefined' && window.innerWidth < 768;
+  const isActive = isPortalActive || atFooterOnPhone;
   const [loaded, setLoaded] = useState(false);
 
   // Show the button after a delay (matches canvas load timing)
@@ -93,12 +98,12 @@ const ContactForm = () => {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-20 right-4 md:right-8 z-40"
+      className="fixed bottom-6 right-4 md:bottom-8 md:right-8 z-40"
       style={{ opacity: 0 }}
     >
       {/* Toggle Button */}
       <details className="group">
-        <summary className="list-none cursor-pointer select-none">
+        <summary className="list-none cursor-pointer select-none" aria-label="Contact me">
           <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -108,7 +113,7 @@ const ContactForm = () => {
         </summary>
 
         {/* Contact Form Card */}
-        <div className="absolute bottom-16 right-0 w-[320px] md:w-[360px] bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl animate-in">
+        <div className="absolute bottom-16 right-0 w-[calc(100vw-2rem)] max-w-[320px] md:max-w-[360px] md:w-[360px] bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl animate-in">
           <h3 className="text-white font-medium text-lg tracking-wide mb-1" style={{ fontFamily: 'var(--font-soria)' }}>
             Get in Touch
           </h3>

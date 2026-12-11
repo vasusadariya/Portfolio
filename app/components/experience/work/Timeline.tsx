@@ -3,16 +3,16 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { usePortalStore } from "@stores";
 import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { isMobile } from "react-device-detect";
 import * as THREE from "three";
 
 import { WORK_TIMELINE } from "@constants";
 import { WorkTimelinePoint } from "@types";
+import { useIsCompact } from "../../../hooks/useIsCompact";
 
-const reusableLeft = new THREE.Vector3(isMobile ? -0.8 : -0.6, 0, -0.1);
-const reusableRight = new THREE.Vector3(isMobile ? 0.8 : 0.6, 0, -0.1);
+const reusableLeft = new THREE.Vector3(-0.6, 0, -0.1);
+const reusableRight = new THREE.Vector3(0.6, 0, -0.1);
 
-const TimelinePoint = ({ point, diff }: { point: WorkTimelinePoint, diff: number }) => {
+const TimelinePoint = ({ point, diff, isCompact }: { point: WorkTimelinePoint, diff: number, isCompact: boolean }) => {
   const getPoint = useMemo(() => {
     switch (point.position) {
       case 'left': return reusableLeft;
@@ -24,35 +24,39 @@ const TimelinePoint = ({ point, diff }: { point: WorkTimelinePoint, diff: number
   const textAlign = point.position === 'left' ? 'right' : 'left';
 
   const textProps: Partial<TextProps> = useMemo(() => ({
-    font: "./Vercetti-Regular.woff",
+    font: "/Vercetti-Regular.woff",
     color: "white",
     anchorX: textAlign,
     fillOpacity: 2 - 2 * diff,
+    // Thin dark outline keeps white text readable over the pale sky.
+    outlineWidth: 0.02,
+    outlineColor: "#1b1414",
+    outlineOpacity: Math.max(0, 0.6 - diff),
   }), [textAlign, diff]);
 
   const titleProps = useMemo(() => ({
     ...textProps,
-    font: "./soria-font.ttf",
+    font: "/soria-font.ttf",
     fontSize: 0.6,
     maxWidth: 3,
   }), [textProps]);
 
   return (
-    <group position={point.point} scale={isMobile ? 0.5 : 0.6}>
+    <group position={point.point} scale={isCompact ? 0.42 : 0.6}>
       <Box args={[0.2, 0.2, 0.2]} position={[0, 0, -0.1]} scale={[1 - diff, 1 - diff, 1 - diff]}>
         <meshBasicMaterial color="white" wireframe />
         <Edges color="white" lineWidth={1.5} />
       </Box>
       <group>
         <group position={getPoint}>
-          <Text {...textProps} anchorY="bottom" fontSize={isMobile ? 0.35 : 0.3} position={[-diff / 2, 1.1, 0]}>
+          <Text {...textProps} anchorY="bottom" fontSize={isCompact ? 0.3 : 0.3} position={[-diff / 2, 1.1, 0]}>
             {point.year}
           </Text>
           <group position={[0, 0.9, 0]}>
-            <Text {...titleProps} anchorY="top" fontSize={isMobile ? 0.7 : 0.6} maxWidth={8} position={[0, -diff / 2, 0]}>
+            <Text {...titleProps} anchorY="top" fontSize={isCompact ? 0.5 : 0.6} maxWidth={isCompact ? 5 : 8} position={[0, -diff / 2, 0]}>
               {point.title}
             </Text>
-            <Text {...textProps} anchorY="top" fontSize={isMobile ? 0.22 : 0.2} maxWidth={8} position={[0, isMobile ? -0.8 - diff : -0.7 - diff, 0]}>
+            <Text {...textProps} anchorY="top" fontSize={isCompact ? 0.24 : 0.2} maxWidth={isCompact ? 4.5 : 8} position={[0, isCompact ? -0.6 - diff : -0.7 - diff, 0]}>
               {point.subtitle}
             </Text>
           </group>
@@ -64,6 +68,7 @@ const TimelinePoint = ({ point, diff }: { point: WorkTimelinePoint, diff: number
 
 const Timeline = ({ progress }: { progress: number }) => {
   const { camera } = useThree();
+  const isCompact = useIsCompact();
   const isActive = usePortalStore((state) => state.activePortalId === 'work');
   const timeline = useMemo(() => WORK_TIMELINE, []);
 
@@ -78,7 +83,11 @@ const Timeline = ({ progress }: { progress: number }) => {
   useFrame((_, delta) => {
     if (isActive) {
       const position = curve.getPoint(progress);
-      camera.position.x = THREE.MathUtils.damp(camera.position.x, (isMobile ? -0.5 : -2) + position.x, 4, delta);
+      // On narrow screens, lean the camera towards the side the current
+      // entry's text sits on, so the text isn't cut off at the screen edge.
+      const current = timeline[Math.round(progress * (timeline.length - 1))];
+      const offsetX = isCompact ? (current?.position === 'left' ? -1.9 : -0.1) : -2.4;
+      camera.position.x = THREE.MathUtils.damp(camera.position.x, offsetX + position.x, 4, delta);
       camera.position.y = THREE.MathUtils.damp(camera.position.y, -39 + position.z, 4, delta);
       camera.position.z = THREE.MathUtils.damp(camera.position.z, 13 - position.y, 4, delta);
     }
@@ -137,7 +146,7 @@ const Timeline = ({ progress }: { progress: number }) => {
       <group ref={groupRef}>
         {visibleTimelinePoints.map((point, i) => {
           const diff = Math.min(2 * Math.max(i - (progress * (timeline.length - 1)), 0), 1);
-          return <TimelinePoint point={point} key={i} diff={diff} />;
+          return <TimelinePoint point={point} key={i} diff={diff} isCompact={isCompact} />;
         })}
       </group>
     </group>

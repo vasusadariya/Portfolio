@@ -49,19 +49,19 @@ export const ScrollHint = () => {
   const showSkills = usePortalStore((state) => state.showSkills);
   const setShowSkills = usePortalStore((state) => state.setShowSkills);
 
-  const svgSrc = hintText === 'PAN' ? 'icons/chevrons-left-right.svg' : 'icons/chevrons-up-down.svg';
+  const svgSrc = hintText === 'PAN' ? '/icons/chevrons-left-right.svg' : '/icons/chevrons-up-down.svg';
 
   return (
     <div className="fixed w-full bottom-5 scroll-hint pointer-events-none z-50 flex flex-col items-center justify-center gap-4" style={{ opacity: 0 }}>
       {/* Quote for Pan / Projects portal */}
       {hintText === 'PAN' && (
-        <div className="text-white/90 font-serif text-sm uppercase font-medium tracking-[0.15em] drop-shadow-lg pb-2 text-center">
+        <div className="text-white font-serif text-xs md:text-sm uppercase font-medium tracking-[0.15em] text-center rounded-full bg-black/45 backdrop-blur-sm px-4 py-1.5 mx-4">
           &quot;I don&apos;t have dreams. I build systems.&quot;
         </div>
       )}
 
       {/* Container holding both PAN and Toggle Skills */}
-      <div className="flex flex-row items-center justify-center gap-8">
+      <div className={`flex flex-row items-center justify-center gap-8 ${hintText === 'PAN' ? 'rounded-full bg-black/45 backdrop-blur-sm px-5 py-2' : ''}`}>
         
         {/* The Toggle Skills Button (Only visible when PAN / Projects portal is active) */}
         {hintText === 'PAN' && (
@@ -78,8 +78,7 @@ export const ScrollHint = () => {
 
         {/* Existing PAN / SCROLL hint */}
         <div className="flex items-center justify-center animate-pulse gap-2">
-          { showScrollHint }
-          <Image src={svgSrc} width={18} height={18} alt="hint icon" loading="lazy" />
+          <Image src={svgSrc} width={18} height={18} alt="" aria-hidden="true" />
           <span className="text-white tracking-[0.15em] uppercase text-sm">{hintText}</span>
         </div>
       </div>

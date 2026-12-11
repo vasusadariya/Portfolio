@@ -71,7 +71,7 @@ const ProgressLoader = ({ progress }: { progress: number }) => {
             }}
           />
           <div className='mt-2 text-white'>
-            {`${progress.toFixed(2)}%`}
+            {`${Math.round(progress)}%`}
           </div>
         </div>
       </div>
@@ -116,6 +116,13 @@ const ProgressLoader = ({ progress }: { progress: number }) => {
           }}
         />
       </svg>
+      <div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-[0.3em] text-white/70 transition-opacity duration-500"
+        style={{ opacity: progress === 100 ? 0 : 1 }}
+        role="status"
+        aria-live="polite">
+        {`Loading ${Math.round(clampedProgress)}%`}
+      </div>
     </div>
   );
 };

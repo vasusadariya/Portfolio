@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useEffect, useRef } from 'react';
 import { isMobile } from 'react-device-detect';
 import * as THREE from 'three';
+import { useIsCompact } from '../../hooks/useIsCompact';
 import { TriangleGeometry } from './Triangle';
 
 interface GridTileProps {
@@ -23,21 +24,25 @@ const GridTile = (props: GridTileProps) => {
   const gridRef = useRef<THREE.Group>(null);
   const hoverBoxRef = useRef<THREE.Mesh>(null);
   const portalRef = useRef(null);
+  const hovered = useRef(false);
   const { title, textAlign, children, color, position, id } = props;
   const { camera } = useThree();
   const setActivePortal = usePortalStore((state) => state.setActivePortal);
   const isActive = usePortalStore((state) => state.activePortalId === id);
   const activePortalId = usePortalStore((state) => state.activePortalId);
   const data = useScroll();
+  const isCompact = useIsCompact();
+  // Section titles stay faintly visible so people can tell the paintings are clickable.
+  const idleTitleOpacity = 0.6;
 
   useEffect(() => {
-    // Hanlde the hover box and title animation for mobile.
-    if (isMobile && titleRef.current) {
+    // Handle the title layout for the compact (phone / narrow window) layout.
+    if (isCompact && titleRef.current) {
       const isWork = id === 'work';
       gsap.to(titleRef.current, {
         fontSize: 0.13,
         maxWidth: 4,
-        color: isWork ? '#FFF' : '#888',
+        color: isWork ? '#FFF' : '#2b2b2b',
         letterSpacing: 0.4,
       });
       gsap.to(titleRef.current.position, {
@@ -46,13 +51,15 @@ const GridTile = (props: GridTileProps) => {
         duration: 0.5,
       });
     }
-  }, []);
+  }, [isCompact]);
 
   useFrame(() => {
     const d = data.range(0.95, 0.05);
-    if (isMobile && titleRef.current) {
+    if (isCompact && titleRef.current) {
       /* eslint-disable  @typescript-eslint/no-explicit-any */
       (titleRef.current as any).fillOpacity = d;
+    } else if (titleRef.current && !hovered.current) {
+      (titleRef.current as any).fillOpacity = idleTitleOpacity * d;
     }
   });
 
@@ -71,7 +78,11 @@ const GridTile = (props: GridTileProps) => {
 
     div.className = 'fixed close';
     div.style.transform = 'rotateX(90deg)';
+    div.setAttribute('role', 'button');
+    div.setAttribute('aria-label', 'Close section');
+    div.tabIndex = 0;
     div.onclick = () => exitPortal(true);
+    div.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') exitPortal(true); };
 
     if (!document.querySelector('.close')) {
       document.body.appendChild(div);
@@ -128,19 +139,24 @@ const GridTile = (props: GridTileProps) => {
   }
 
   const fontProps: Partial<TextProps> = {
-    font: "./soria-font.ttf",
+    font: "/soria-font.ttf",
     maxWidth: 2,
     anchorX: 'center',
     anchorY: 'bottom',
-    fontSize: 0.7,
+    fontSize: 0.5,
     color: 'white',
     textAlign: textAlign,
     fillOpacity: 0,
+    outlineWidth: 0.01,
+    outlineColor: '#000',
+    outlineOpacity: 0.4,
   };
 
   const onPointerOver = () => {
     if (isActive || isMobile) return;
     document.body.style.cursor = 'pointer';
+    if (isCompact) return;
+    hovered.current = true;
     gsap.to(titleRef.current, {
       fillOpacity: 1
     });
@@ -153,8 +169,10 @@ const GridTile = (props: GridTileProps) => {
   const onPointerOut = () => {
     if (isMobile) return;
     document.body.style.cursor = 'auto';
+    if (isCompact) return;
+    hovered.current = false;
     gsap.to(titleRef.current, {
-      fillOpacity: 0
+      fillOpacity: idleTitleOpacity
     });
     if (gridRef.current && hoverBoxRef.current) {
       gsap.to(gridRef.current.position, { z: 0, duration: 0.4});
@@ -163,7 +181,7 @@ const GridTile = (props: GridTileProps) => {
   };
 
   const getGeometry = () => {
-    if (!isMobile) {
+    if (!isCompact) {
       return <planeGeometry args={[4, 4, 1]} />
     }
 

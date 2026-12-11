@@ -24,12 +24,12 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
   const isProjectSectionActive = usePortalStore((state) => state.activePortalId === "projects");
 
   const titleProps = useMemo(() => ({
-    font: "./soria-font.ttf",
+    font: "/soria-font.ttf",
     color: "black",
   }), []);
 
   const subtitleProps: Partial<TextProps> = useMemo(() => ({
-    font: "./Vercetti-Regular.woff",
+    font: "/Vercetti-Regular.woff",
     color: "black",
     anchorX: "left",
     anchorY: "top",

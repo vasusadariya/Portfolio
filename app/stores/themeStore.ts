@@ -6,12 +6,14 @@ interface Theme {
   color: string;
 }
 
+// Dark is listed first so it is the default for first-time visitors.
+// The blue theme is deep enough for the white text drawn on top of it.
 const AvailableThemes: Theme[] = [{
-  type: 'light',
-  color: '#0690d4'
-}, {
   type: 'dark',
   color: '#111'
+}, {
+  type: 'light',
+  color: '#0b5a86'
 }];
 
 interface ThemeStore {
@@ -34,6 +36,13 @@ export const useThemeStore = create<ThemeStore>()(
     }),
     {
       name: "theme-storage",
+      version: 1,
+      // Older saved themes used a lighter blue; map them to the current values.
+      migrate: (persisted) => {
+        const saved = (persisted as { theme?: Theme })?.theme;
+        const theme = AvailableThemes.find((t) => t.type === saved?.type) ?? AvailableThemes[0];
+        return { theme } as ThemeStore;
+      },
       partialize: (state) => ({ theme: state.theme }),
     }
   )

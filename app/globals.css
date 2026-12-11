@@ -31,7 +31,7 @@ body {
 }
 
 :root {
-  --scrollbarColor: #FFF;
+  --scrollbarColor: rgba(255, 255, 255, 0.45);
   --scrollbarBackground: rgba(0, 0, 0, 0);
 }
 
@@ -44,6 +44,14 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   border-bottom: 100vh solid var(--scrollbarColor);
+  opacity: 0.5;
+}
+
+/* Text the visitor may want to copy (Quick View, contact form). */
+.allow-select, .allow-select * {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
 }
 
 .close {
@@ -52,8 +60,11 @@ body {
   top: 32px;
   width: 48px;
   height: 48px;
-  opacity: 0.3;
+  opacity: 0.75;
   cursor: pointer;
+  /* White lines inverted against whatever is behind them, so the button
+     stays visible over both the pale sky and the dark ground. */
+  mix-blend-mode: difference;
 }
 
 @media screen and (max-width: 768px) {
@@ -73,7 +84,7 @@ body {
   content: ' ';
   height: 48px;
   width: 2px;
-  background-color: #0a0a0a;
+  background-color: #fff;
 }
 
 .close:before {
