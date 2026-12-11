@@ -86,7 +86,12 @@ export const QUIET = {
     'hi, you found the quiet version.',
     'i\'m vasu, finishing electronics & communication at [nit surat](https://www.svnit.ac.in/), class of 2027.',
     'i like the parts of software nobody sees: the pipelines that think, the queues that wait, the agents that ask before they act.',
-    'lately: the founding team at [careerpassport.ai](https://careerpassport.ai), an [agent skill](https://github.com/vasusadariya/flagsmith-prove-it) that won its track at toggle wars, and [radar](https://github.com/vasusadariya/radar), a small machine that reads startup news so i don\'t have to.',
+  ],
+  // Three short, dated lines: what i did, what i built, what i'm building.
+  lately: [
+    { when: 'this summer', text: 'i was on the founding team at [careerpassport.ai](https://careerpassport.ai), building the ai behind a hiring platform.' },
+    { when: 'in november', text: 'i built [prove-it](https://github.com/vasusadariya/flagsmith-prove-it), an agent skill that won its track at toggle wars.' },
+    { when: 'right now', text: 'i\'m building [radar](https://github.com/vasusadariya/radar), a small machine that reads startup news so i don\'t have to.' },
   ],
   closing: 'open to sde, backend & ai roles. the fastest way in is a short email.',
   marginNotes: [
@@ -102,7 +107,7 @@ export const QUIET = {
     { year: '2025', title: 'aossie · agora', note: 'open source. 40% fewer re-renders.' },
     { year: '2023', title: 'nit surat', note: 'b.tech, electronics & communication. graduating 2027.' },
   ],
-  madeNote: '↑ the first one won its track at toggle wars',
+  madeNote: 'the first one won its track at toggle wars',
   proofs: [
     'track winner, toggle wars 2026 · first place, google winter of code · top 8, dotslash 8.0',
     'chief executive (treasurer), cutting edge visionaries — nit surat\'s fintech chapter',

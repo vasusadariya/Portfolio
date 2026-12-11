@@ -43,6 +43,31 @@ const Arrow = ({ flip = false }: { flip?: boolean }) => (
   </svg>
 );
 
+// A long, loose, hand-drawn arrow in the left margin: it curls out of the note
+// under the project list, climbs the margin and lands on the first project.
+// The line stretches with the list (non-scaling stroke keeps it hairline);
+// the head is drawn separately so it never distorts.
+const LongArrow = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute bottom-[18px] top-[30px] -left-[92px] hidden w-[92px] min-[1120px]:block">
+    <svg className="h-full w-full overflow-visible" viewBox="0 0 92 1000" preserveAspectRatio="none" fill="none">
+      <path
+        d="M90 992 C70 1004 30 1000 26 975 C22 950 52 948 50 968 C48 985 18 978 12 940 C2 820 22 640 14 470 C8 330 4 170 26 70 C34 30 58 8 88 6"
+        stroke={RED} strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity=".9" />
+    </svg>
+    <svg className="absolute -right-[6px] -top-[7px] overflow-visible" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 3 L13 7.5 L4 13" stroke={RED} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" transform="rotate(-6 8 8)" />
+    </svg>
+  </div>
+);
+
+// Narrow screens: a small curl pointing up at the list instead.
+const ShortArrow = () => (
+  <svg aria-hidden="true" className="mb-1 shrink-0 min-[1120px]:hidden" width="32" height="50" viewBox="0 0 26 40" fill="none" stroke={RED} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 38 C6 36 4 26 10 20 C16 14 12 6 10 2" />
+    <path d="M5 6 L10 1.5 L14 7" />
+  </svg>
+);
+
 const Star = () => (
   <svg className="absolute -left-[37px] top-[6px]" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
     <path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill={INK} />
@@ -175,6 +200,17 @@ const QuickView = () => {
             <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
               <div className="flex max-w-[580px] flex-[999_1_460px] flex-col gap-5">
                 {QUIET.letter.map((line) => <p key={line} className="m-0">{withLinks(line)}</p>)}
+                <div>
+                  <p className="m-0">lately,</p>
+                  <ul className="m-0 mt-1 flex list-none flex-col gap-1.5 p-0">
+                    {QUIET.lately.map((item) => (
+                      <li key={item.when} className="flex gap-3">
+                        <span aria-hidden="true" style={{ color: MUTED }}>—</span>
+                        <span><span style={{ color: INK }}>{item.when},</span> {withLinks(item.text)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <p className="m-0" style={{ color: INK }}>{QUIET.closing}</p>
               </div>
               {/* Margin notes are hidden on phones, where they fall awkwardly under the letter. */}
@@ -188,10 +224,17 @@ const QuickView = () => {
           <section aria-labelledby="qv-made" className="flex flex-col gap-7">
             <h2 id="qv-made" className="m-0 font-normal" style={label}>III · things i&apos;ve made</h2>
             <div className="flex flex-col">
-              <ul className="m-0 list-none p-0">
-                {featured.map((project) => <MadeRow key={project.title} project={project} />)}
-              </ul>
-              <p className="m-0 mt-3 -rotate-1 self-start text-[25px]" style={hand}>{QUIET.madeNote}</p>
+              <div className="relative flex flex-col">
+                <ul className="m-0 list-none p-0">
+                  {featured.map((project) => <MadeRow key={project.title} project={project} />)}
+                </ul>
+                {/* Wide screens: a long hand-drawn arrow swoops up the left margin from the note to prove-it. */}
+                <LongArrow />
+                <p className="m-0 mt-3 flex -rotate-1 items-end gap-2 self-start text-[25px] leading-tight" style={hand}>
+                  <ShortArrow />
+                  <span>{QUIET.madeNote}</span>
+                </p>
+              </div>
               <details className="mt-8">
                 <summary className="cursor-pointer text-[11px] uppercase tracking-[.3em] hover:text-white" style={{ color: MUTED }}>
                   older things
