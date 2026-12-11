@@ -13,4 +13,9 @@ export interface Project {
   stack?: string[];
   /** Short badge such as "Track winner", shown in the Quick View. */
   badge?: string;
+  /** Lowercase name and one line for the Quick View ("the quiet version"). */
+  quiet?: {
+    title: string;
+    line: string;
+  };
 }

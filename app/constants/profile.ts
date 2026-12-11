@@ -76,3 +76,39 @@ export const CREDITS = [
   { title: 'Wanderer above the sea of fog (3D model)', author: 'betocarrillo', license: 'CC BY-SA 4.0', url: 'https://sketchfab.com/3d-models/wanderer-above-the-sea-of-fog-518e605e9b734c86aab5bc22f9797f77' },
   { title: 'Residential Window (3D model)', author: 'AleixoAlonso', license: 'CC BY 4.0', url: 'https://sketchfab.com/3d-models/residential-window-ae11104237314463a61251fd46ded4b4' },
 ];
+
+// "The quiet version": the Quick View's voice. Links are written as
+// [text](url) and turned into real links by the Quick View.
+export const QUIET = {
+  headline: ['between logic', '& art, i build.'],
+  signature: '— vasu, ai & backend engineer',
+  letter: [
+    'hi, you found the quiet version.',
+    'i\'m vasu, finishing electronics & communication at [nit surat](https://www.svnit.ac.in/), class of 2027.',
+    'i like the parts of software nobody sees: the pipelines that think, the queues that wait, the agents that ask before they act.',
+    'lately: the founding team at [careerpassport.ai](https://careerpassport.ai), an [agent skill](https://github.com/vasusadariya/flagsmith-prove-it) that won its track at toggle wars, and [radar](https://github.com/vasusadariya/radar), a small machine that reads startup news so i don\'t have to.',
+  ],
+  closing: 'open to sde, backend & ai roles. the fastest way in is a short email.',
+  marginNotes: [
+    'it proves a change works before it ships it',
+    'it never sends anything without asking',
+  ],
+  road: [
+    { year: 'next', title: '?', note: 'open to sde, backend & ai roles.' },
+    { year: '2026', title: 'toggle wars', note: 'track winner — an agent skill for safe feature rollouts.' },
+    { year: '2026', title: 'careerpassport.ai', note: 'ai engineer intern, founding team. llm pipelines, background jobs, video.' },
+    { year: '2025', title: 'qwykli', note: 'software development intern. apis for 1,000+ daily requests.' },
+    { year: '2025', title: 'google winter of code', note: 'first place, with helperbuddy.' },
+    { year: '2025', title: 'aossie · agora', note: 'open source. 40% fewer re-renders.' },
+    { year: '2023', title: 'nit surat', note: 'b.tech, electronics & communication. graduating 2027.' },
+  ],
+  madeNote: '↑ the first one won its track at toggle wars',
+  proofs: [
+    'track winner, toggle wars 2026 · first place, google winter of code · top 8, dotslash 8.0',
+    'chief executive (treasurer), cutting edge visionaries — nit surat\'s fintech chapter',
+    'joint co-curricular secretary, mindbend',
+  ],
+  quote: '“The best way to predict the future is to invent it.”',
+  quoteBy: '— ALAN KAY',
+  signoff: 'written at night, somewhere between logic and art.',
+};
