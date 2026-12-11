@@ -107,13 +107,13 @@ export const QUIET = {
     { year: '2025', title: 'aossie · agora', note: 'open source. 40% fewer re-renders.' },
     { year: '2023', title: 'nit surat', note: 'b.tech, electronics & communication. graduating 2027.' },
   ],
-  madeNote: 'the first one won its track at toggle wars',
+  madeNote: 'this one won its track at toggle wars',
   proofs: [
     'track winner, toggle wars 2026 · first place, google winter of code · top 8, dotslash 8.0',
     'chief executive (treasurer), cutting edge visionaries — nit surat\'s fintech chapter',
     'joint co-curricular secretary, mindbend',
   ],
-  quote: '“The best way to predict the future is to invent it.”',
-  quoteBy: '— ALAN KAY',
+  quote: '“Victory belongs to the most persevering”',
+  quoteBy: '— NAPOLEON',
   signoff: 'written at night, somewhere between logic and art.',
 };

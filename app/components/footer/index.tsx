@@ -140,11 +140,11 @@ const Footer = () => {
       <group position={[0, 0, isCompact ? -1.2 : -2]}>
         {/* Soria has curly quotes but no dash, so the credit uses Vercetti. */}
         <group position={[0, -10, 0]} ref={quoteRef}>
-          <Text {...quoteFontProps}>{'“The best way to predict the future is to invent it.”'}</Text>
+          <Text {...quoteFontProps}>{'“Victory belongs to the most persevering”'}</Text>
           <Text font="/Vercetti-Regular.woff" color="white" fillOpacity={0.7}
             fontSize={isCompact ? 0.14 : 0.2} letterSpacing={0.2}
             position={[0, isCompact ? -0.42 : -0.6, 0]}>
-            — ALAN KAY
+            — NAPOLEON
           </Text>
         </group>
       </group>
